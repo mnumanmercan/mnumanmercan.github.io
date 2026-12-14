@@ -801,6 +801,118 @@
   }
 }
 
+/* --- Video modal ------------------------------------------------------------------------------------------ */
+.has-modal {
+  overflow: hidden;
+}
+
+.video-modal {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.video-modal[open] {
+  display: grid;
+  place-items: center;
+}
+
+.video-modal::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.video-modal-panel {
+  /* As wide as possible while the 16:9 player plus header still fits the viewport */
+  width: min(1040px, 100%, (100dvh - 32px - 56px) * 16 / 9);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  animation: cmdkIn 0.24s var(--ease-out);
+}
+
+.video-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 8px 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.video-modal-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-modal-yt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition: color var(--dur-fast);
+}
+
+.video-modal-yt:hover {
+  color: var(--text);
+}
+
+.video-modal-yt .i {
+  width: 11px;
+  height: 11px;
+}
+
+.video-modal-close {
+  border: 0;
+  background: transparent;
+}
+
+.video-modal-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.video-modal-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .video-modal {
+    padding: 10px;
+  }
+
+  .video-modal-yt {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .video-modal-yt .i {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 /* --- Command palette ------------------------------------------------------------------------------------- */
 .cmdk {
   width: 100%;

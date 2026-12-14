@@ -571,6 +571,13 @@
         run: () => toggleTheme(themeButton),
       },
       { group: "Actions", label: "Open resume", icon: "file", keywords: "cv pdf download", run: () => openUrl(hrefOf("resume")) },
+      {
+        group: "Actions",
+        label: "Watch the Resumark demo",
+        icon: "play",
+        keywords: "video youtube product resumark",
+        run: () => (openVideo ? openVideo() : openUrl($("[data-video]")?.href)),
+      },
       { group: "Links", label: "GitHub", icon: "github", hint: "@mnumanmercan", keywords: "code repos", run: () => openUrl(hrefOf("github")) },
       { group: "Links", label: "LinkedIn", icon: "linkedin", keywords: "profile", run: () => openUrl(hrefOf("linkedin")) },
       { group: "Links", label: "LeetCode", icon: "leetcode", keywords: "algorithms problems", run: () => openUrl(hrefOf("leetcode")) },
@@ -713,6 +720,68 @@
       }
     });
   }
+
+  /* --- Video modal ([data-video] links) ------------------------------------------------------------------------
+     The links point at YouTube, so they work without JS (or with a modifier key) as normal links.
+     With JS they open a modal; the privacy-friendly player is built on open and torn down on close,
+     so nothing from YouTube loads until a visitor asks for it, and closing stops playback. */
+  function initVideoModal() {
+    const dialog = $("#videoModal");
+    const frame = $(".video-modal-frame", dialog || undefined);
+    const title = $("#videoModalTitle");
+    const external = $(".video-modal-yt", dialog || undefined);
+    const closeButton = $("[data-video-close]", dialog || undefined);
+    if (!dialog || !frame || typeof dialog.showModal !== "function") return;
+
+    let opener = null;
+
+    const open = (link) => {
+      const id = link?.dataset.video;
+      if (!id || dialog.open) return;
+      opener = document.activeElement !== document.body ? document.activeElement : link;
+      title.textContent = link.dataset.videoTitle || "Video";
+      external.href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      iframe.title = `${title.textContent} — video`;
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+      root.classList.add("has-modal");
+      dialog.showModal();
+      closeButton?.focus();
+      // Insert the player once the dialog is laid out, so it boots at its final size
+      requestAnimationFrame(() => dialog.open && frame.replaceChildren(iframe));
+    };
+
+    const close = () => dialog.open && dialog.close();
+
+    dialog.addEventListener("close", () => {
+      frame.replaceChildren(); // stops playback
+      root.classList.remove("has-modal");
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      opener = null;
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) close();
+    });
+    closeButton?.addEventListener("click", close);
+
+    $$("[data-video]").forEach((link) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        open(link);
+      });
+    });
+
+    openVideo = () => open($("[data-video]"));
+  }
+
+  let openVideo = null;
 
   /* --- Marquee: duplicate the list once for a seamless loop ----------------------------------------------------- */
   function initMarquee() {
@@ -870,6 +939,7 @@
   initPointerEffects();
   initCopy();
   initCommandPalette();
+  initVideoModal();
   initTerminalCommands();
   initNamePronunciation();
   initDodge();

@@ -149,7 +149,7 @@
           </ol>
           <a
             class="btn btn-primary mobile-menu-cv"
-            href="https://drive.google.com/file/d/1wAUmWbVVhMTdzxk95xocYGxkJTJGIRu2/view?usp=sharing"
+            href="https://resumark.app/p/Me8d1kKPlPu3coWVjUFgnA"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -220,10 +220,10 @@
               <a
                 class="btn btn-ghost"
                 data-link="resume"
-                href="https://drive.google.com/file/d/1wAUmWbVVhMTdzxk95xocYGxkJTJGIRu2/view?usp=sharing"
+                href="https://resumark.app/p/Me8d1kKPlPu3coWVjUFgnA"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Resume (opens Google Drive)"
+                aria-label="Resume (opens Resumark)"
               >
                 <svg class="i" aria-hidden="true"><use href="#i-file" /></svg>
                 Resume
@@ -557,53 +557,117 @@
 
           <!-- Featured ------------------------------------------------ -->
           <div class="featured">
-            <!-- Resumark -->
-            <article class="feature card" data-project data-spotlight data-reveal>
+            <!-- Resumark — the lead product, a notch more prominent than the other cards -->
+            <article class="feature feature--lead card" data-project data-spotlight data-reveal>
               <div class="feature-visual">
                 <div class="tabs" role="tablist" aria-label="Resumark views">
-                  <button class="tab" type="button" role="tab" id="rm-tab-preview" aria-controls="rm-panel-preview" aria-selected="true">
-                    <svg class="i" aria-hidden="true"><use href="#i-image" /></svg>Preview
+                  <button class="tab" type="button" role="tab" id="rm-tab-product" aria-controls="rm-panel-product" aria-selected="true">
+                    <svg class="i" aria-hidden="true"><use href="#i-image" /></svg>Product
                   </button>
                   <button class="tab" type="button" role="tab" id="rm-tab-arch" aria-controls="rm-panel-arch" aria-selected="false" tabindex="-1">
                     <svg class="i" aria-hidden="true"><use href="#i-sitemap" /></svg>Architecture
                   </button>
+                  <button class="tab" type="button" role="tab" id="rm-tab-delivery" aria-controls="rm-panel-delivery" aria-selected="false" tabindex="-1">
+                    <svg class="i" aria-hidden="true"><use href="#i-rocket" /></svg>Delivery
+                  </button>
                 </div>
 
-                <div class="tab-panel" role="tabpanel" id="rm-panel-preview" aria-labelledby="rm-tab-preview">
-                  <div class="shot">
-                    <img src="assets/img/cv-gif.webp" alt="Resumark editor: a resume updating in the live preview" width="394" height="494" loading="lazy" decoding="async" />
-                  </div>
+                <!-- Quiet shortcut to the demo, top-right; shown with the Product tab only (opens the modal in js/main.js) -->
+                <a class="demo-corner" href="https://www.youtube.com/watch?v=2j-HZXjx6LM" target="_blank" rel="noopener noreferrer" data-video="2j-HZXjx6LM" data-video-title="Resumark demo" data-tip="Watch demo · 8 min" aria-label="Watch the Resumark demo, 8 minutes">
+                  <svg class="i" aria-hidden="true"><use href="#i-play-solid" /></svg>
+                </a>
+
+                <!-- 1 · Product: a real screenshot of the live editor (sample, fictional data) -->
+                <div class="tab-panel" role="tabpanel" id="rm-panel-product" tabindex="0" aria-labelledby="rm-tab-product">
+                  <figure class="browser">
+                    <div class="browser-bar" aria-hidden="true">
+                      <span class="window-dots"><i></i><i></i><i></i></span>
+                      <span class="browser-url"><svg class="i"><use href="#i-lock" /></svg>resumark.app/builder</span>
+                    </div>
+                    <img
+                      src="assets/img/resumark-editor.webp"
+                      alt="The Resumark editor: form sections with an “Analyze with AI” button on the left, and the live CV preview on the right."
+                      width="1120"
+                      height="700"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </figure>
                 </div>
 
-                <div class="tab-panel" role="tabpanel" id="rm-panel-arch" aria-labelledby="rm-tab-arch">
+                <!-- 2 · Architecture -->
+                <div class="tab-panel" role="tabpanel" id="rm-panel-arch" tabindex="0" aria-labelledby="rm-tab-arch">
                   <div
                     class="arch"
                     role="img"
-                    aria-label="Architecture: a Vue and TypeScript client calls a Node.js API, which stores data in PostgreSQL and sends resume summaries to the Claude API for analysis."
+                    aria-label="Architecture: a Vue 3 client on Cloudflare Workers calls an Express 5 API, also on Workers. The API uses PlanetScale Postgres through Prisma and Hyperdrive; Upstash Redis, Resend and Google Sign-In; and the Claude API — Haiku 4.5 on Free and Sonnet 4.6 on Pro — with structured JSON outputs, per-user daily limits and a feedback loop."
                   >
                     <div class="arch-node arch-client">
                       <span class="arch-kind">Client</span>
-                      <span class="arch-name"><img src="assets/icons/tech/vuejs.svg" alt="" width="16" height="16" />Vue + TS</span>
-                      <span class="arch-note">Editor &amp; live preview</span>
+                      <span class="arch-name"><img src="assets/icons/tech/vuejs.svg" alt="" width="16" height="16" />Vue 3 + TypeScript</span>
+                      <span class="arch-note">Pinia · Tailwind · Cloudflare Workers</span>
                     </div>
-                    <div class="arch-link arch-link--v arch-l1"><span class="arch-label">HTTP</span></div>
+                    <div class="arch-link arch-link--v arch-l1"><span class="arch-label">HTTPS</span></div>
                     <div class="arch-node arch-api">
-                      <span class="arch-kind">Server</span>
-                      <span class="arch-name"><img src="assets/icons/tech/nodejs.svg" alt="" width="16" height="16" />Node.js</span>
-                      <span class="arch-note">TypeScript API</span>
+                      <span class="arch-kind">API</span>
+                      <span class="arch-name"><img src="assets/icons/tech/nodejs.svg" alt="" width="16" height="16" />Express 5</span>
+                      <span class="arch-note">Cloudflare Workers</span>
                     </div>
-                    <div class="arch-link arch-link--v arch-l2"><span class="arch-label">prompt</span></div>
+                    <div class="arch-link arch-link--v arch-l2"></div>
+                    <div class="arch-link arch-link--v arch-l3"><span class="arch-label">prompt</span></div>
+                    <div class="arch-stack">
+                      <div class="arch-node">
+                        <span class="arch-kind">Data</span>
+                        <span class="arch-name"><img src="assets/icons/tech/postgresql.svg" alt="" width="16" height="16" />PlanetScale Postgres</span>
+                        <span class="arch-note">Prisma 7 · Hyperdrive</span>
+                      </div>
+                      <div class="arch-node">
+                        <span class="arch-kind">Services</span>
+                        <span class="arch-name"><img src="assets/icons/tech/redis.svg" alt="" width="16" height="16" />Upstash Redis</span>
+                        <span class="arch-note">Resend · <span class="nowrap">Google Sign-In</span></span>
+                      </div>
+                    </div>
                     <div class="arch-node arch-node--ai arch-ai">
                       <span class="arch-kind">AI</span>
                       <span class="arch-name"><svg class="i" aria-hidden="true"><use href="#i-sparkles" /></svg>Claude API</span>
-                      <span class="arch-note">Summary analysis</span>
+                      <span class="arch-models">
+                        <span class="arch-model">Haiku 4.5 <b>Free</b></span>
+                        <span class="arch-model">Sonnet 4.6 <b>Pro</b></span>
+                      </span>
+                      <span class="arch-note">Structured JSON outputs</span>
+                      <span class="arch-note">Per-user daily limits + feedback loop</span>
                     </div>
-                    <div class="arch-link arch-link--v arch-l3"><span class="arch-label">SQL</span></div>
-                    <div class="arch-node arch-db">
-                      <span class="arch-kind">Database</span>
-                      <span class="arch-name"><img src="assets/icons/tech/postgresql.svg" alt="" width="16" height="16" />PostgreSQL</span>
-                      <span class="arch-note">Persistent data</span>
+                  </div>
+                </div>
+
+                <!-- 3 · Delivery: release pipeline -->
+                <div class="tab-panel" role="tabpanel" id="rm-panel-delivery" tabindex="0" aria-labelledby="rm-tab-delivery">
+                  <div class="pipeline">
+                    <ol class="pipe" aria-label="Release pipeline, in order">
+                      <li class="pipe-step"><svg class="i" aria-hidden="true"><use href="#i-branch" /></svg>PR</li>
+                      <li class="pipe-step pipe-step--ci"><svg class="i" aria-hidden="true"><use href="#i-check" /></svg>CI</li>
+                      <li class="pipe-step"><svg class="i" aria-hidden="true"><use href="#i-pointer" /></svg>Manual release</li>
+                      <li class="pipe-step"><svg class="i" aria-hidden="true"><use href="#i-database" /></svg>Migrate DB</li>
+                      <li class="pipe-step"><svg class="i" aria-hidden="true"><use href="#i-server" /></svg>Deploy API</li>
+                      <li class="pipe-step"><svg class="i" aria-hidden="true"><use href="#i-heart" /></svg>Health check</li>
+                      <li class="pipe-step"><svg class="i" aria-hidden="true"><use href="#i-globe" /></svg>Deploy web</li>
+                      <li class="pipe-step"><svg class="i" aria-hidden="true"><use href="#i-circle-check" /></svg>Smoke check</li>
+                    </ol>
+                    <div class="pipe-ci">
+                      <p class="pipe-ci-head">
+                        <span class="arch-kind">CI runs</span>
+                        <span class="pipe-tool"><img src="assets/icons/tech/githubactions.svg" alt="" width="14" height="14" />GitHub Actions</span>
+                      </p>
+                      <ul class="pipe-checks">
+                        <li>lint</li>
+                        <li>format</li>
+                        <li>360+ tests</li>
+                        <li>builds</li>
+                        <li>Workers bundle check</li>
+                        <li>migrations on empty Postgres</li>
+                      </ul>
                     </div>
+                    <p class="pipe-foot"><svg class="i" aria-hidden="true"><use href="#i-terminal" /></svg>Built with Claude Code</p>
                   </div>
                 </div>
               </div>
@@ -612,27 +676,35 @@
                 <div class="feature-tags">
                   <span class="tag" data-cat="product"><svg class="i" aria-hidden="true"><use href="#i-box" /></svg>Product</span>
                   <span class="tag" data-cat="ai"><svg class="i" aria-hidden="true"><use href="#i-brain" /></svg>AI</span>
+                  <span class="tag tag--live"><span class="pulse" aria-hidden="true"></span>Live</span>
                 </div>
                 <h3 class="feature-title">Resumark</h3>
-                <p class="feature-sub">AI-assisted CV generator</p>
-                <p class="feature-desc">An ATS-friendly resume builder with AI feedback built in.</p>
+                <p class="feature-sub">AI-assisted CV builder, live in production</p>
+                <p class="feature-desc">Write, review and export an ATS-friendly CV.</p>
                 <ul class="feature-points">
-                  <li><svg class="i" aria-hidden="true"><use href="#i-layers" /></svg>Template gallery</li>
-                  <li><svg class="i" aria-hidden="true"><use href="#i-bolt" /></svg>Live-preview editor</li>
-                  <li><svg class="i" aria-hidden="true"><use href="#i-file-pdf" /></svg>One-click PDF export</li>
-                  <li><svg class="i" aria-hidden="true"><use href="#i-sparkles" /></svg>Claude-powered analysis</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-layers" /></svg>Live preview, 3 templates</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-sparkles" /></svg>AI review for summaries and cover letters</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-file-pdf" /></svg>ATS-friendly PDF export</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-link" /></svg>Share links, EN / TR</li>
                 </ul>
                 <ul class="tech-list" aria-label="Resumark stack">
                   <li class="tech"><img src="assets/icons/tech/typescript.svg" alt="" width="16" height="16" loading="lazy" />TypeScript</li>
                   <li class="tech"><img src="assets/icons/tech/vuejs.svg" alt="" width="16" height="16" loading="lazy" />Vue</li>
                   <li class="tech"><img src="assets/icons/tech/nodejs.svg" alt="" width="16" height="16" loading="lazy" />Node.js</li>
                   <li class="tech"><img src="assets/icons/tech/postgresql.svg" alt="" width="16" height="16" loading="lazy" />PostgreSQL</li>
+                  <li class="tech"><svg class="i i--ink" aria-hidden="true"><use href="#i-prisma" /></svg>Prisma</li>
+                  <li class="tech"><img src="assets/icons/tech/cloudflare.svg" alt="" width="16" height="16" loading="lazy" />Cloudflare Workers</li>
+                  <li class="tech"><img src="assets/icons/tech/githubactions.svg" alt="" width="16" height="16" loading="lazy" />GitHub Actions</li>
                   <li class="tech"><svg class="i" aria-hidden="true"><use href="#i-sparkles" /></svg>Claude API</li>
                 </ul>
                 <div class="feature-links">
-                  <a class="btn btn-sm btn-outline" href="https://github.com/mnumanmercan/CV-generate" target="_blank" rel="noopener noreferrer">
-                    <svg class="i" aria-hidden="true"><use href="#i-github" /></svg>
-                    View code
+                  <a class="btn btn-sm btn-primary" href="https://resumark.app" target="_blank" rel="noopener noreferrer">
+                    Visit resumark.app
+                    <svg class="i i-nudge-up" aria-hidden="true"><use href="#i-external" /></svg>
+                  </a>
+                  <a class="btn btn-sm btn-ghost" href="https://www.youtube.com/watch?v=2j-HZXjx6LM" target="_blank" rel="noopener noreferrer" data-video="2j-HZXjx6LM" data-video-title="Resumark demo">
+                    <svg class="i" aria-hidden="true"><use href="#i-play-solid" /></svg>
+                    Watch demo
                   </a>
                 </div>
               </div>
@@ -1326,7 +1398,7 @@
                 </a>
               </li>
               <li>
-                <a class="social" data-tip="Resume" href="https://drive.google.com/file/d/1wAUmWbVVhMTdzxk95xocYGxkJTJGIRu2/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Resume (opens Google Drive)">
+                <a class="social" data-tip="Resume" href="https://resumark.app/p/Me8d1kKPlPu3coWVjUFgnA" target="_blank" rel="noopener noreferrer" aria-label="Resume (opens Resumark)">
                   <svg class="i" aria-hidden="true"><use href="#i-file" /></svg>
                 </a>
               </li>
@@ -1351,6 +1423,23 @@
         </a>
       </div>
     </footer>
+
+    <!-- Video modal: the YouTube player is created only when it opens, and removed when it closes -->
+    <dialog class="video-modal" id="videoModal" aria-labelledby="videoModalTitle">
+      <div class="video-modal-panel">
+        <div class="video-modal-head">
+          <h2 class="video-modal-title" id="videoModalTitle">Demo</h2>
+          <a class="video-modal-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+            Watch on YouTube
+            <svg class="i" aria-hidden="true"><use href="#i-external" /></svg>
+          </a>
+          <button class="icon-btn video-modal-close" type="button" data-video-close aria-label="Close video">
+            <svg class="i" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <div class="video-modal-frame"></div>
+      </div>
+    </dialog>
 
     <!-- Command palette (⌘K / Ctrl+K) -->
     <dialog class="cmdk" id="cmdk" aria-label="Command menu">
@@ -1402,7 +1491,8 @@
       <symbol id="i-certificate" viewBox="0 0 512 512"><path d="M211 7.3C205 1 196-1.4 187.6 .8s-14.9 8.9-17.1 17.3L154.7 80.6l-62-17.5c-8.4-2.4-17.4 0-23.5 6.1s-8.5 15.1-6.1 23.5l17.5 62L18.1 170.6c-8.4 2.1-15 8.7-17.3 17.1S1 205 7.3 211l46.2 45L7.3 301C1 307-1.4 316 .8 324.4s8.9 14.9 17.3 17.1l62.5 15.8-17.5 62c-2.4 8.4 0 17.4 6.1 23.5s15.1 8.5 23.5 6.1l62-17.5 15.8 62.5c2.1 8.4 8.7 15 17.1 17.3s17.3-.2 23.4-6.4l45-46.2 45 46.2c6.1 6.2 15 8.7 23.4 6.4s14.9-8.9 17.1-17.3l15.8-62.5 62 17.5c8.4 2.4 17.4 0 23.5-6.1s8.5-15.1 6.1-23.5l-17.5-62 62.5-15.8c8.4-2.1 15-8.7 17.3-17.1s-.2-17.4-6.4-23.4l-46.2-45 46.2-45c6.2-6.1 8.7-15 6.4-23.4s-8.9-14.9-17.3-17.1l-62.5-15.8 17.5-62c2.4-8.4 0-17.4-6.1-23.5s-15.1-8.5-23.5-6.1l-62 17.5L341.4 18.1c-2.1-8.4-8.7-15-17.1-17.3S307 1 301 7.3L256 53.5 211 7.3z"/></symbol>
       <symbol id="i-check" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol>
       <symbol id="i-circle-check" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></symbol>
-      <symbol id="i-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol>
+      <symbol id="i-code"viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
       <symbol id="i-coffee" viewBox="0 0 512 512"><path d="M88 0C74.7 0 64 10.7 64 24c0 38.9 23.4 59.4 39.1 73.1l1.1 1C120.5 112.3 128 119.9 128 136c0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C119.5 47.7 112 40.1 112 24c0-13.3-10.7-24-24-24zM32 192c-17.7 0-32 14.3-32 32L0 416c0 53 43 96 96 96l192 0c53 0 96-43 96-96l16 0c61.9 0 112-50.1 112-112s-50.1-112-112-112l-48 0L32 192zm352 64l16 0c26.5 0 48 21.5 48 48s-21.5 48-48 48l-16 0 0-96zM224 24c0-13.3-10.7-24-24-24s-24 10.7-24 24c0 38.9 23.4 59.4 39.1 73.1l1.1 1C232.5 112.3 240 119.9 240 136c0 13.3 10.7 24 24 24s24-10.7 24-24c0-38.9-23.4-59.4-39.1-73.1l-1.1-1C231.5 47.7 224 40.1 224 24z"/></symbol>
       <symbol id="i-comments" viewBox="0 0 640 512"><path d="M88.2 309.1c9.8-18.3 6.8-40.8-7.5-55.8C59.4 230.9 48 204 48 176c0-63.5 63.8-128 160-128s160 64.5 160 128s-63.8 128-160 128c-13.1 0-25.8-1.3-37.8-3.6c-10.4-2-21.2-.6-30.7 4.2c-4.1 2.1-8.3 4.1-12.6 6c-16 7.2-32.9 13.5-49.9 18c2.8-4.6 5.4-9.1 7.9-13.6c1.1-1.9 2.2-3.9 3.2-5.9zM208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 41.8 17.2 80.1 45.9 110.3c-.9 1.7-1.9 3.5-2.8 5.1c-10.3 18.4-22.3 36.5-36.6 52.1c-6.6 7-8.3 17.2-4.6 25.9C5.8 378.3 14.4 384 24 384c43 0 86.5-13.3 122.7-29.7c4.8-2.2 9.6-4.5 14.2-6.8c15.1 3 30.9 4.5 47.1 4.5zM432 480c16.2 0 31.9-1.6 47.1-4.5c4.6 2.3 9.4 4.6 14.2 6.8C529.5 498.7 573 512 616 512c9.6 0 18.2-5.7 22-14.5c3.8-8.8 2-19-4.6-25.9c-14.2-15.6-26.2-33.7-36.6-52.1c-.9-1.7-1.9-3.4-2.8-5.1C622.8 384.1 640 345.8 640 304c0-94.4-87.9-171.5-198.2-175.8c4.1 15.2 6.2 31.2 6.2 47.8l0 .6c87.2 6.7 144 67.5 144 127.4c0 28-11.4 54.9-32.7 77.2c-14.3 15-17.3 37.6-7.5 55.8c1.1 2 2.2 4 3.2 5.9c2.5 4.5 5.2 9 7.9 13.6c-17-4.5-33.9-10.7-49.9-18c-4.3-1.9-8.5-3.9-12.6-6c-9.5-4.8-20.3-6.2-30.7-4.2c-12.1 2.4-24.8 3.6-37.8 3.6c-61.7 0-110-26.5-136.8-62.3c-16 5.4-32.8 9.4-50 11.8C279 439.8 350 480 432 480z"/></symbol>
       <symbol id="i-copy" viewBox="0 0 448 512"><path d="M384 336l-192 0c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l140.1 0L400 115.9 400 320c0 8.8-7.2 16-16 16zM192 384l192 0c35.3 0 64-28.7 64-64l0-204.1c0-12.7-5.1-24.9-14.1-33.9L366.1 14.1c-9-9-21.2-14.1-33.9-14.1L192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-32-48 0 0 32c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l32 0 0-48-32 0z"/></symbol>
@@ -1440,7 +1530,9 @@
       <symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol>
       <symbol id="i-plane" viewBox="0 0 640 512"><path d="M381 114.9L186.1 41.8c-16.7-6.2-35.2-5.3-51.1 2.7L89.1 67.4C78 73 77.2 88.5 87.6 95.2l146.9 94.5L136 240 77.8 214.1c-8.7-3.9-18.8-3.7-27.3 .6L18.3 230.8c-9.3 4.7-11.8 16.8-5 24.7l73.1 85.3c6.1 7.1 15 11.2 24.3 11.2l137.7 0c5 0 9.9-1.2 14.3-3.4L535.6 212.2c46.5-23.3 82.5-63.3 100.8-112C645.9 75 627.2 48 600.2 48l-57.4 0c-20.2 0-40.2 4.8-58.2 14L381 114.9zM0 480c0 17.7 14.3 32 32 32l576 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 448c-17.7 0-32 14.3-32 32z"/></symbol>
       <symbol id="i-play" viewBox="0 0 512 512"><path d="M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9l0 176c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z"/></symbol>
-      <symbol id="i-pointer" viewBox="0 0 320 512"><path d="M0 55.2L0 426c0 12.2 9.9 22 22 22c6.3 0 12.4-2.7 16.6-7.5L121.2 346l58.1 116.3c7.9 15.8 27.1 22.2 42.9 14.3s22.2-27.1 14.3-42.9L179.8 320l118.1 0c12.2 0 22.1-9.9 22.1-22.1c0-6.3-2.7-12.3-7.4-16.5L38.6 37.9C34.3 34.1 28.9 32 23.2 32C10.4 32 0 42.4 0 55.2z"/></symbol>
+      <symbol id="i-play-solid" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol>
+      <symbol id="i-pointer"viewBox="0 0 320 512"><path d="M0 55.2L0 426c0 12.2 9.9 22 22 22c6.3 0 12.4-2.7 16.6-7.5L121.2 346l58.1 116.3c7.9 15.8 27.1 22.2 42.9 14.3s22.2-27.1 14.3-42.9L179.8 320l118.1 0c12.2 0 22.1-9.9 22.1-22.1c0-6.3-2.7-12.3-7.4-16.5L38.6 37.9C34.3 34.1 28.9 32 23.2 32C10.4 32 0 42.4 0 55.2z"/></symbol>
+      <symbol id="i-prisma" viewBox="0 0 24 24"><path d="M21.8068 18.2848L13.5528.7565c-.207-.4382-.639-.7273-1.1286-.7541-.5023-.0293-.9523.213-1.2062.6253L2.266 15.1271c-.2773.4518-.2718 1.0091.0158 1.4555l4.3759 6.7786c.2608.4046.7127.6388 1.1823.6388.1332 0 .267-.0188.3987-.0577l12.7019-3.7568c.3891-.1151.7072-.3904.8737-.7553s.1633-.7828-.0075-1.1454zm-1.8481.7519L9.1814 22.2242c-.3292.0975-.6448-.1873-.5756-.5194l3.8501-18.4386c.072-.3448.5486-.3996.699-.0803l7.1288 15.138c.1344.2856-.019.6224-.325.7128z"/></symbol>
       <symbol id="i-quote" viewBox="0 0 448 512"><path d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-32 0-32 0-72zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-32 0-32 0-72z"/></symbol>
       <symbol id="i-rocket" viewBox="0 0 512 512"><path d="M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8L24 288c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l52.5-88.5c13-21.9 36.5-35.3 61.9-35.3l82.3 0c2.4-4 4.8-7.7 7.2-11.3C289.1-4.1 411.1-8.1 483.9 5.3c11.6 2.1 20.6 11.2 22.8 22.8c13.4 72.9 9.3 194.8-111.4 276.7c-3.5 2.4-7.3 4.8-11.3 7.2l0 82.3c0 25.4-13.4 49-35.3 61.9l-88.5 52.5c-7.4 4.4-16.6 4.5-24.1 .2s-12.1-12.2-12.1-20.9l0-107.2c-14.1 4.9-26.4 8.9-35.7 11.9c-11.2 3.6-23.4 .5-31.8-7.8zM384 168a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></symbol>
       <symbol id="i-search" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></symbol>

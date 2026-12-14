@@ -1202,58 +1202,216 @@
   }
 }
 
-/* --- Resumark: preview ------------------------------------------------------------ */
-.shot {
-  width: min(80%, 250px);
+/* --- Resumark: lead product card ---------------------------------------------------
+   One notch louder than the other featured cards: an accent-tinted edge and glow. */
+.feature--lead {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 6%, transparent),
+    0 40px 90px -50px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.tech .i--ink {
+  color: var(--text);
+}
+
+.tag--live {
+  --cat: var(--ok);
+}
+
+.tag--live .pulse {
+  width: 6px;
+  height: 6px;
+}
+
+/* Keep the card the same height whichever tab is open (two-column layout only;
+   on one column the short Product panel would leave a gap instead). */
+@media (min-width: 901px) {
+  .feature--lead .feature-visual > .tab-panel[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+}
+
+/* Three tabs must fit a 320px-wide phone */
+@media (max-width: 480px) {
+  .feature--lead .feature-visual:has(> .tabs) {
+    padding-top: 84px;
+  }
+
+  .feature--lead .feature-visual > .tabs {
+    left: 12px;
+  }
+
+  .feature--lead .tab {
+    padding: 6px 10px;
+  }
+
+  .feature--lead .tab .i {
+    display: none;
+  }
+}
+
+/* --- Resumark: product screenshot in a browser frame ------------------------------- */
+.browser {
+  width: min(100%, 520px);
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  border-radius: 14px;
-  background: #fff;
+  border-radius: 12px;
+  background: var(--surface);
   box-shadow: var(--shadow-lg);
-  rotate: -2deg;
+  rotate: -1.5deg;
   transition: rotate 0.6s var(--ease-out), scale 0.6s var(--ease-out);
 }
 
-.feature:hover .shot {
+.feature:hover .browser {
   rotate: 0deg;
   scale: 1.02;
 }
 
-.shot img {
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.browser-bar .window-dots i {
+  width: 8px;
+  height: 8px;
+}
+
+.browser-url {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  margin-right: 38px; /* balances the dots so the URL sits centred */
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.browser-url .i {
+  width: 9px;
+  height: 9px;
+}
+
+.browser img {
+  display: block;
   width: 100%;
   height: auto;
+  background: #f6f1ea;
+}
+
+/* Demo shortcut: a quiet play button in the visual's top-right corner, level with the tabs.
+   Only the Product view shows it; "Watch demo" in the card's links is the main way in. */
+.feature-visual > .demo-corner {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  grid-area: auto; /* position against the padding box, like the tabs */
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text-3);
+  transition: color var(--dur-fast), border-color var(--dur-fast), translate var(--dur) var(--ease-out);
+}
+
+.feature-visual > .demo-corner .i {
+  width: 12px;
+  height: 12px;
+  translate: 1px 0; /* optical centre of the triangle */
+}
+
+.feature-visual > .demo-corner:hover,
+.feature-visual > .demo-corner:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--accent);
+  translate: 0 -1px;
+}
+
+.feature-visual:has(#rm-panel-product[hidden]) > .demo-corner {
+  display: none;
+}
+
+/* Tooltip opens below and right-aligned, so it stays inside the card */
+.demo-corner[data-tip]::after {
+  top: calc(100% + 8px);
+  bottom: auto;
+  left: auto;
+  right: 0;
+  translate: 0 -4px;
+}
+
+.demo-corner[data-tip]:hover::after,
+.demo-corner[data-tip]:focus-visible::after {
+  translate: 0 0;
+}
+
+@starting-style {
+  .demo-corner[data-tip]:hover::after,
+  .demo-corner[data-tip]:focus-visible::after {
+    translate: 0 -4px;
+  }
+}
+
+/* Too narrow for tabs and the corner button side by side: the links' "Watch demo" covers it */
+@media (max-width: 380px) {
+  .feature-visual > .demo-corner {
+    display: none;
+  }
 }
 
 /* --- Resumark: architecture diagram ------------------------------------------------
-   A small tree: client → API, which fans out to Claude and PostgreSQL. */
+   Client → API, which fans out to data + services (left) and Claude (right). */
 .arch {
   display: grid;
   width: 100%;
-  max-width: 380px;
+  max-width: 440px;
   column-gap: 14px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto 40px auto 40px auto;
+  grid-template-rows: auto 34px auto 34px auto;
   grid-template-areas:
     "client client"
     "l1 l1"
     "api api"
     "l2 l3"
-    "ai db";
+    "stack ai";
 }
 
 .arch-client,
 .arch-api {
   justify-self: center;
-  width: 66%;
+  width: min(100%, 300px);
 }
 
 .arch-client { grid-area: client; }
 .arch-l1 { grid-area: l1; }
 .arch-api { grid-area: api; }
 .arch-l2 { grid-area: l2; }
-.arch-ai { grid-area: ai; }
 .arch-l3 { grid-area: l3; }
-.arch-db { grid-area: db; }
+.arch-stack { grid-area: stack; }
+.arch-ai { grid-area: ai; }
+
+.arch-stack {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
 
 .arch-node {
   display: flex;
@@ -1261,7 +1419,7 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  padding: 12px 10px;
+  padding: 11px 10px;
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   background: var(--surface);
@@ -1282,14 +1440,15 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--text);
-  white-space: nowrap;
 }
 
 .arch-name img,
 .arch-name .i {
+  flex: none;
   width: 16px;
   height: 16px;
 }
@@ -1299,14 +1458,56 @@
 }
 
 .arch-note {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   line-height: 1.35;
   color: var(--text-3);
+  text-wrap: balance;
 }
 
+.arch-note .nowrap {
+  white-space: nowrap;
+}
+
+/* The AI node is the star: tinted fill, ring and model tiers */
 .arch-node--ai {
-  border-color: color-mix(in srgb, var(--c-ai) 50%, var(--border));
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-ai) 10%, transparent), var(--shadow-md);
+  justify-content: flex-start;
+  gap: 5px;
+  border-color: color-mix(in srgb, var(--c-ai) 55%, var(--border));
+  background: color-mix(in srgb, var(--c-ai) 8%, var(--surface));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-ai) 12%, transparent),
+    0 18px 40px -18px color-mix(in srgb, var(--c-ai) 55%, transparent);
+}
+
+.arch-node--ai .arch-kind {
+  color: var(--c-ai);
+}
+
+.arch-node--ai .arch-note {
+  color: var(--text-2);
+}
+
+.arch-models {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-block: 3px;
+}
+
+.arch-model {
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--c-ai) 35%, transparent);
+  border-radius: 6px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.arch-model b {
+  font-weight: 600;
+  color: var(--c-ai);
 }
 
 .arch-link {
@@ -1314,7 +1515,7 @@
   --flow: var(--accent);
 }
 
-.arch-l2 {
+.arch-l3 {
   --flow: var(--c-ai);
 }
 
@@ -1382,6 +1583,230 @@
   font-size: 0.64rem;
   color: var(--text-3);
   white-space: nowrap;
+}
+
+/* --- Resumark: delivery pipeline -----------------------------------------------------
+   Vertical by default; a 4 + 4 snake when there is room, one row when there is a lot.
+   Steps light up in turn; the dashes between them march in the direction of travel. */
+.pipeline {
+  container: pipe / inline-size;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.pipe {
+  --gap: 12px;
+  display: grid;
+  gap: var(--gap);
+  counter-reset: step;
+}
+
+.pipe-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text);
+  counter-increment: step;
+  --i: 0;
+  animation: stepLit 8s var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 1s);
+}
+
+.pipe-step:nth-child(2) { --i: 1; }
+.pipe-step:nth-child(3) { --i: 2; }
+.pipe-step:nth-child(4) { --i: 3; }
+.pipe-step:nth-child(5) { --i: 4; }
+.pipe-step:nth-child(6) { --i: 5; }
+.pipe-step:nth-child(7) { --i: 6; }
+.pipe-step:nth-child(8) { --i: 7; }
+
+.pipe-step::before {
+  content: counter(step, decimal-leading-zero);
+  order: -1;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-3);
+}
+
+.pipe-step .i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
+.pipe-step--ci {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+
+@keyframes stepLit {
+  0%,
+  11% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent), var(--shadow-md);
+  }
+  20%,
+  100% {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* Connector to the next step (vertical layout: straight down) */
+.pipe-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 23px;
+  width: 2px;
+  height: calc(var(--gap) + 2px);
+  background: linear-gradient(to bottom, var(--accent) 50%, transparent 0) 0 0 / 2px 6px;
+  opacity: 0.6;
+  animation: dashV 0.9s linear infinite;
+}
+
+/* 4 + 4 snake: 1→4 left to right, down, then 5→8 right to left */
+@container pipe (min-width: 400px) {
+  .pipe {
+    --gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 22px;
+  }
+
+  .pipe-step {
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 6px;
+    font-size: 0.74rem;
+    text-align: center;
+  }
+
+  .pipe-step:nth-child(5) { grid-area: 2 / 4; }
+  .pipe-step:nth-child(6) { grid-area: 2 / 3; }
+  .pipe-step:nth-child(7) { grid-area: 2 / 2; }
+  .pipe-step:nth-child(8) { grid-area: 2 / 1; }
+
+  .pipe-step:not(:last-child)::after {
+    top: calc(50% - 1px);
+    left: 100%;
+    width: calc(var(--gap) + 2px);
+    height: 2px;
+    background: linear-gradient(to right, var(--accent) 50%, transparent 0) 0 0 / 6px 2px;
+    animation-name: dashH;
+  }
+
+  .pipe-step:nth-child(4)::after {
+    top: 100%;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 24px;
+    background: linear-gradient(to bottom, var(--accent) 50%, transparent 0) 0 0 / 2px 6px;
+    animation-name: dashV;
+  }
+
+  .pipe-step:nth-child(n + 5):not(:last-child)::after {
+    right: 100%;
+    left: auto;
+    animation-direction: reverse;
+  }
+}
+
+/* Plenty of room: one row */
+@container pipe (min-width: 720px) {
+  .pipe {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .pipe-step:nth-child(n) {
+    grid-area: auto;
+  }
+
+  .pipe-step:nth-child(n):not(:last-child)::after {
+    top: calc(50% - 1px);
+    right: auto;
+    left: 100%;
+    width: calc(var(--gap) + 2px);
+    height: 2px;
+    background: linear-gradient(to right, var(--accent) 50%, transparent 0) 0 0 / 6px 2px;
+    animation-name: dashH;
+    animation-direction: normal;
+  }
+}
+
+.pipe-ci {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.pipe-ci-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pipe-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.pipe-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pipe-checks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-2);
+}
+
+.pipe-checks li::before {
+  content: "✓";
+  color: var(--ok);
+}
+
+.pipe-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+.pipe-foot .i {
+  width: 13px;
+  height: 13px;
+  color: var(--c-ai);
 }
 
 /* --- Search engine: graph --------------------------------------------------------- */
