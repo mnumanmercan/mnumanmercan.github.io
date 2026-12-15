@@ -863,7 +863,8 @@
 }
 
 .xp-logo {
-  display: grid;
+  display: flex;
+  align-items: center;
   place-items: center;
   width: 48px;
   height: 48px;
@@ -874,6 +875,20 @@
   font-size: 1rem;
   font-weight: 600;
   color: var(--text);
+}
+
+/* Company logo: a light tile keeps full-colour logos legible in both themes */
+.xp-logo--img {
+  padding: 4px;
+  border-color: var(--border);
+  background: #fff;
+}
+
+.xp-logo--img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .xp-role {
