@@ -1218,6 +1218,47 @@
   --cat: var(--ok);
 }
 
+/* "My own CV is built with Resumark" — quiet proof line under the buttons */
+.feature-proof {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: -2px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+.feature-proof > .i {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: 0.2em;
+  color: var(--accent);
+}
+
+.feature-proof a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast), text-decoration-color var(--dur-fast);
+}
+
+.feature-proof a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.feature-proof a .i {
+  width: 10px;
+  height: 10px;
+}
+
 .tag--live .pulse {
   width: 6px;
   height: 6px;
@@ -1303,6 +1344,17 @@
 .browser-url .i {
   width: 9px;
   height: 9px;
+}
+
+@media (max-width: 400px) {
+  .browser-url {
+    margin-right: 0;
+    font-size: 0.6rem;
+  }
+
+  .browser-url .i {
+    display: none;
+  }
 }
 
 .browser img {
